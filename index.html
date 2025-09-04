@@ -7,28 +7,50 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         :root {
-            --primary: #6B5B95;
-            --secondary: #D8BFD8;
-            --accent: #F5F5F5;
+            --primary: #1e263a; /* Slightly lighter Dark Navy */
+            --secondary: #f1f4f3; /* Light Gray */
+            --accent: #3e46ff; /* Blue */
         }
-        .smooth-scroll {
-            scroll-behavior: smooth;
+        .section-heading {
+            font-family: 'Roboto', sans-serif;
+            color: var(--primary);
+        }
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        .hero-text {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+        .hero-text .highlight {
+            color: #ffd700; /* Yellow for "Futures" */
+            font-size: 1.2em;
+        }
+        .hero-text .brand {
+            color: #ffffff; /* White for "EduVision" with glow */
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 0 20px rgba(255, 255, 255, 0.3);
         }
     </style>
 </head>
-<body class="font-sans text-gray-800 bg-gray-100 smooth-scroll">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-md sticky top-0 z-50">
+<body class="font-sans text-gray-800 bg-[var(--secondary)]">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between h-16">
-                <div class="flex items-center">
-                    <a href="#" class="text-2xl font-bold text-[var(--primary)]">EduVision</a>
+                <div class="flex items-center p-2">
+                    <a href="index.html">
+                        <img src="images/logo.png" alt="Eduvision Sdn Bhd Logo" class="h-12 md:h-14 drop-shadow-lg hover:scale-105 transition-transform">
+                    </a>
                 </div>
                 <div class="hidden md:flex space-x-8 items-center">
-                    <a href="#home" class="text-gray-600 hover:text-[var(--primary)]">Home</a>
-                    <a href="#about" class="text-gray-600 hover:text-[var(--primary)]">About</a>
-                    <a href="#services" class="text-gray-600 hover:text-[var(--primary)]">Services</a>
-                    <a href="#contact" class="text-gray-600 hover:text-[var(--primary)]">Contact</a>
+                    <a href="index.html" class="text-gray-600 hover:text-[var(--primary)] font-medium">Home</a>
+                    <a href="about.html" class="text-gray-600 hover:text-[var(--primary)] font-medium">About</a>
+                    <a href="services.html" class="text-gray-600 hover:text-[var(--primary)] font-medium">Services</a>
+                    <a href="#testimonials" class="text-gray-600 hover:text-[var(--primary)] font-medium">Testimonials</a>
+                    <a href="#contact" class="text-gray-600 hover:text-[var(--primary)] font-medium">Contact</a>
                 </div>
                 <div class="md:hidden flex items-center">
                     <button id="menu-toggle" class="text-[var(--primary)] focus:outline-none">
@@ -40,94 +62,145 @@
             </div>
         </div>
         <div id="mobile-menu" class="hidden md:hidden bg-white shadow-md">
-            <div class="px-4 pt-2 pb-3 space-y-1">
-                <a href="#home" class="block text-gray-600 hover:text-[var(--primary)]">Home</a>
-                <a href="#about" class="block text-gray-600 hover:text-[var(--primary)]">About</a>
-                <a href="#services" class="block text-gray-600 hover:text-[var(--primary)]">Services</a>
-                <a href="#contact" class="block text-gray-600 hover:text-[var(--primary)]">Contact</a>
+            <div class="px-4 pt-2 pb-3 space-y-2">
+                <a href="index.html" class="block text-gray-600 hover:text-[var(--primary)] font-medium">Home</a>
+                <a href="about.html" class="block text-gray-600 hover:text-[var(--primary)] font-medium">About</a>
+                <a href="services.html" class="block text-gray-600 hover:text-[var(--primary)] font-medium">Services</a>
+                <a href="#testimonials" class="block text-gray-600 hover:text-[var(--primary)] font-medium">Testimonials</a>
+                <a href="#contact" class="block text-gray-600 hover:text-[var(--primary)] font-medium">Contact</a>
             </div>
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section id="home" class="bg-[var(--primary)] text-white py-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h1 class="text-4xl md:text-5xl font-bold mb-4">Empowering Futures with EduVision</h1>
-            <p class="text-lg md:text-xl mb-8">Transforming education through innovative solutions and personalized learning experiences.</p>
-            <a href="#contact" class="inline-block bg-white text-[var(--primary)] font-semibold py-3 px-6 rounded-lg hover:bg-[var(--secondary)] hover:text-white transition">Get Started</a>
+    <section id="home" class="relative bg-[var(--primary)] text-white py-28 md:py-36">
+        <div class="absolute inset-0 bg-cover bg-center opacity-30" style="background-image: url('https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=1470')"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center z-10">
+            <h1 class="text-4xl md:text-6xl font-bold hero-text mb-6">
+                <span class="text-white">Empowering</span>
+                <span class="highlight"> Futures</span>
+                <span class="text-white"> with</span>
+                <span class="brand">EduVision</span>
+            </h1>
+            <p class="text-lg md:text-xl mb-8 max-w-2xl mx-auto">Transforming education through innovative solutions and personalized learning experiences.</p>
+            <a href="#contact" class="inline-block bg-[var(--accent)] text-white font-semibold py-3 px-10 rounded-lg hover:bg-[var(--primary)] hover:text-[var(--secondary)] transition transform hover:scale-105">Get Started</a>
         </div>
     </section>
 
-    <!-- About Section -->
-    <section id="about" class="py-16 bg-[var(--accent)]">
+    <section id="introduction" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-[var(--primary)] mb-8">About EduVision</h2>
-            <div class="flex flex-col md:flex-row items-center">
-                <div class="md:w-1/2 mb-6 md:mb-0">
-                    <img src="https://via.placeholder.com/600x400" alt="EduVision Team" class="rounded-lg shadow-md">
+            <h2 class="text-3xl md:text-4xl font-bold section-heading text-center mb-12">Who We Are</h2>
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="md:w-1/2">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&q=80&w=1422" alt="Teacher in classroom" class="rounded-lg shadow-md hover-scale w-full">
                 </div>
-                <div class="md:w-1/2 md:pl-8">
-                    <p class="text-lg text-gray-600 mb-4">EduVision Sdn. Bhd. is dedicated to revolutionizing education through cutting-edge technology and tailored programs. Our mission is to empower students and educators with tools and resources to achieve their full potential.</p>
-                    <p class="text-lg text-gray-600">With a team of passionate professionals, we provide innovative solutions for schools, universities, and lifelong learners, fostering a brighter future through education.</p>
+                <div class="md:w-1/2">
+                    <p class="text-lg text-gray-600 mb-6">EduVision Sdn. Bhd. is committed to transforming education with innovative technology and tailored programs, empowering students and educators to reach their full potential.</p>
+                    <a href="about.html" class="inline-block bg-[var(--accent)] text-white font-semibold py-3 px-6 rounded-lg hover:bg-[var(--primary)] hover:text-[var(--secondary)] transition">Learn More</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services" class="py-16 bg-white">
+    <section id="services-preview" class="py-16 bg-[var(--secondary)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-[var(--primary)] mb-8">Our Services</h2>
+            <h2 class="text-3xl md:text-4xl font-bold section-heading text-center mb-12">Our Services</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-6 bg-[var(--accent)] rounded-lg shadow-md hover:shadow-lg transition">
-                    <h3 class="text-xl font-semibold text-[var(--primary)] mb-4">Online Learning Platforms</h3>
-                    <p class="text-gray-600">Custom-built, user-friendly platforms to support virtual classrooms and e-learning for all ages.</p>
+                <div class="p-6 bg-white rounded-lg shadow-md hover:shadow-xl hover-scale transition">
+                    <img src="https://images.unsplash.com/photo-1516321310762-4792b552fd71?auto=format&fit=crop&q=80&w=1470" alt="Online Learning" class="rounded-t-lg mb-4 w-full h-40 object-cover">
+                    <h3 class="text-xl font-semibold text-[var(--primary)] mb-3">Online Learning Platforms</h3>
+                    <p class="text-gray-600 mb-4">User-friendly platforms for virtual classrooms and e-learning.</p>
+                    <a href="services.html" class="text-[var(--accent)] font-medium hover:underline">Learn More</a>
                 </div>
-                <div class="p-6 bg-[var(--accent)] rounded-lg shadow-md hover:shadow-lg transition">
-                    <h3 class="text-xl font-semibold text-[var(--primary)] mb-4">Educational Consulting</h3>
-                    <p class="text-gray-600">Expert guidance for institutions to implement effective teaching strategies and curricula.</p>
+                <div class="p-6 bg-white rounded-lg shadow-md hover:shadow-xl hover-scale transition">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&q=80&w=1470" alt="Educational Consulting" class="rounded-t-lg mb-4 w-full h-40 object-cover">
+                    <h3 class="text-xl font-semibold text-[var(--primary)] mb-3">Educational Consulting</h3>
+                    <p class="text-gray-600 mb-4">Expert guidance for effective teaching strategies.</p>
+                    <a href="services.html" class="text-[var(--accent)] font-medium hover:underline">Learn More</a>
                 </div>
-                <div class="p-6 bg-[var(--accent)] rounded-lg shadow-md hover:shadow-lg transition">
-                    <h3 class="text-xl font-semibold text-[var(--primary)] mb-4">Professional Development</h3>
-                    <p class="text-gray-600">Workshops and training programs to upskill educators in modern teaching methodologies.</p>
+                <div class="p-6 bg-white rounded-lg shadow-md hover:shadow-xl hover-scale transition">
+                    <img src="https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&q=80&w=1470" alt="Professional Development" class="rounded-t-lg mb-4 w-full h-40 object-cover">
+                    <h3 class="text-xl font-semibold text-[var(--primary)] mb-3">Professional Development</h3>
+                    <p class="text-gray-600 mb-4">Workshops to upskill educators in modern methods.</p>
+                    <a href="services.html" class="text-[var(--accent)] font-medium hover:underline">Learn More</a>
+                </div>
+            </div>
+            <div class="text-center mt-10">
+                <a href="services.html" class="inline-block bg-[var(--accent)] text-white font-semibold py-3 px-8 rounded-lg hover:bg-[var(--primary)] hover:text-[var(--secondary)] transition">View All Services</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-bold section-heading text-center mb-12">What Our Clients Say</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 bg-[var(--secondary)] rounded-lg shadow-md">
+                    <p class="text-gray-600 italic mb-4">"EduVision transformed our school's approach to digital learning, making lessons engaging and accessible!"</p>
+                    <p class="text-[var(--primary)] font-semibold">– Principal, Harmony International School</p>
+                </div>
+                <div class="p-6 bg-[var(--secondary)] rounded-lg shadow-md">
+                    <p class="text-gray-600 italic mb-4">"Their professional development workshops empowered our teachers with modern tools and techniques."</p>
+                    <p class="text-[var(--primary)] font-semibold">– Head of Curriculum, Bright Future Academy</p>
+                </div>
+                <div class="p-6 bg-[var(--secondary)] rounded-lg shadow-md">
+                    <p class="text-gray-600 italic mb-4">"Their professional development workshops empowered our teachers with modern tools and techniques."</p>
+                    <p class="text-[var(--primary)] font-semibold">– Head of Curriculum, Bright Future Academy</p>
+                </div>
+                <div class="p-6 bg-[var(--secondary)] rounded-lg shadow-md">
+                    <p class="text-gray-600 italic mb-4">"Their professional development workshops empowered our teachers with modern tools and techniques."</p>
+                    <p class="text-[var(--primary)] font-semibold">– Head of Curriculum, Bright Future Academy</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
+    <section id="newsletter" class="py-16 bg-[var(--accent)] text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold section-heading mb-6">Stay Updated</h2>
+            <p class="text-lg mb-8 max-w-xl mx-auto">Subscribe to our newsletter for the latest in educational innovation and updates from EduVision.</p>
+            <div class="max-w-md mx-auto">
+                <div class="flex">
+                    <input type="email" placeholder="Your email" class="w-full p-3 rounded-l-md border-none focus:ring-0">
+                    <button class="bg-[var(--primary)] text-white px-6 rounded-r-md hover:bg-[var(--secondary)] hover:text-[var(--primary)] transition">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <section id="contact" class="py-16 bg-[var(--secondary)]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <h2 class="text-3xl md:text-4xl font-bold text-center text-[var(--primary)] mb-8">Get in Touch</h2>
+            <h2 class="text-3xl md:text-4xl font-bold section-heading text-center mb-12">Get in Touch</h2>
             <div class="max-w-lg mx-auto">
-                <div class="bg-white p-6 rounded-lg shadow-md">
-                    <div class="space-y-4">
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <div class="space-y-6">
                         <div>
                             <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
-                            <input type="text" id="name" class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-[var(--primary)] focus:border-[var(--primary)]">
+                            <input type="text" id="name" class="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-[var(--accent)] focus:border-[var(--accent)]">
                         </div>
                         <div>
                             <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
-                            <input type="email" id="email" class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-[var(--primary)] focus:border-[var(--primary)]">
+                            <input type="email" id="email" class="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-[var(--accent)] focus:border-[var(--accent)]">
                         </div>
                         <div>
                             <label for="message" class="block text-sm font-medium text-gray-700">Message</label>
-                            <textarea id="message" rows="4" class="mt-1 w-full p-2 border border-gray-300 rounded-md focus:ring-[var(--primary)] focus:border-[var(--primary)]"></textarea>
+                            <textarea id="message" rows="5" class="mt-1 w-full p-3 border border-gray-300 rounded-md focus:ring-[var(--accent)] focus:border-[var(--accent)]"></textarea>
                         </div>
-                        <button id="submit-contact" class="w-full bg-[var(--primary)] text-white py-2 rounded-md hover:bg-[var(--secondary)] transition">Send Message</button>
+                        <button id="submit-contact" class="w-full bg-[var(--accent)] text-white py-3 rounded-md hover:bg-[var(--primary)] hover:text-[var(--secondary)] transition">Send Message</button>
                     </div>
                 </div>
             </div>
+            <p class="text-center mt-6 text-gray-600">Alternatively, email us at <a href="mailto:admin@eduvision.com.my" class="text-[var(--accent)] hover:underline">admin@eduvision.com.my</a> or contact via <a href="https://wa.me/60123658903" class="text-[var(--accent)] hover:underline">WhatsApp</a>.</p>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer class="bg-[var(--primary)] text-white py-8">
+    <footer class="bg-[var(--secondary)] text-gray-800 py-10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <p>&copy; 2025 EduVision Sdn. Bhd. All rights reserved.</p>
-            <div class="mt-4 space-x-4">
-                <a href="#" class="hover:text-[var(--secondary)]">Privacy Policy</a>
-                <a href="#" class="hover:text-[var(--secondary)]">Terms of Service</a>
+            <img src="images/logo.png" alt="Eduvision Sdn Bhd Logo" class="h-10 mx-auto mb-4">
+            <p class="mb-4">&copy; 2025 EduVision Sdn. Bhd. All rights reserved.</p>
+            <div class="space-x-6">
+                <a href="#" class="text-gray-600 hover:text-[var(--accent)]">Privacy Policy</a>
+                <a href="#" class="text-gray-600 hover:text-[var(--accent)]">Terms of Service</a>
+                <a href="mailto:admin@eduvision.com.my" class="text-gray-600 hover:text-[var(--accent)]">Contact Us</a>
             </div>
         </div>
     </footer>
